@@ -3,8 +3,7 @@
 When one small service breaks, others fail too, and the loudest alarm is often not the cause. This project runs nine real
 services, breaks one of them, and finds it from the traces alone.
 
-**Built with an AI assistant.** Claude wrote the code, tests and this README; Krishna Prasad Dash chose the project and
-set its direction.
+**Built with an AI assistant.** 
 
 ![Breaking a service and finding it](results/demo.gif)
 
