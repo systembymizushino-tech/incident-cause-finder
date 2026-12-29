@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident cause finder</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1c2526; --soft: #596668; --line: #cfd8d9; --page: #fff; --accent: #0a5c63; --bad: #b3341f; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e8eeee; --soft: #a0adaf; --line: #3a4648; --page: #131819; --accent: #6cc7cf; --bad: #ff9a85; } }
+  * { box-sizing: border-box; } body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 48rem; margin: 0 auto; padding: 2rem 1rem 4rem; } h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .25rem; } p { margin: 0 0 1rem; }
+  .soft { color: var(--soft); } form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 1rem 0; }
+  label { display: grid; gap: .2rem; font-weight: 600; } select { font: inherit; padding: .5rem; border: 1px solid var(--soft); border-radius: 6px; background: var(--page); color: inherit; }
+  button { font: 600 1rem system-ui; padding: .6rem 1rem; border: 0; border-radius: 6px; background: var(--accent); color: var(--page); cursor: pointer; } button:disabled { opacity: .6; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  svg { width: 100%; height: auto; display: block; } svg line { stroke: var(--line); stroke-width: 1.5; } svg rect { fill: var(--page); stroke: var(--soft); stroke-width: 1.5; }
+  svg text { fill: var(--ink); font: 14px system-ui; text-anchor: middle; } svg .suspect rect { stroke: var(--bad); stroke-width: 4; } svg .suspect text { font-weight: 700; }
+  ol { list-style: none; padding: 0; margin: .5rem 0 0; } li { border-top: 1px solid var(--line); padding: .75rem 0; } strong { font-variant-numeric: tabular-nums; } #report { min-height: 3rem; }
+</style>
+</head>
+<body><main>
+  <h1>Incident cause finder</h1>
+  <p class="soft">Nine real services are running. Break one, and the model tries to find it from the traces alone.</p>
+  <svg viewBox="0 0 640 330" role="img" aria-label="Map of which service calls which" id="map"></svg>
+  <form id="form">
+    <label>Service<select id="service"><option value="">Surprise me</option></select></label>
+    <label>Fault<select id="kind"><option value="">Surprise me</option></select></label>
+    <button id="go">Break it</button>
+  </form>
+  <p id="report" role="status"></p><ol id="results"></ol>
+</main>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const at = { gateway: [320, 30], users: [110, 120], catalog: [320, 120], orders: [530, 120], search: [110, 210], pricing: [320, 210], inventory: [430, 270], payments: [560, 210], ledger: [560, 300] };
+const names = { crash: 'Crash', errors: 'Random errors', slow: 'Slow work', cpu: 'CPU overload', network: 'Network delay', pool: 'Connection pool too small', pause: 'Process freezes', timeout: 'Wrong timeout setting' };
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+let info;
+fetch('/info').then(r => r.json()).then(d => {
+  info = d;
+  for (const [a, b] of d.edges) el('line', { x1: at[a][0], y1: at[a][1], x2: at[b][0], y2: at[b][1] }, $('map'));
+  for (const s of d.services) { const g = el('g', { id: 's-' + s }, $('map')), [x, y] = at[s]; el('rect', { x: x - 48, y: y - 17, width: 96, height: 34, rx: 6 }, g); el('text', { x, y: y + 5 }, g).textContent = s; $('service').add(new Option(s, s)); }
+  for (const k in d.faults) $('kind').add(new Option(names[k], k));
+});
+$('service').onchange = $('kind').onchange = () => { for (const o of $('kind').options) o.disabled = !!(o.value && $('service').value && !info.faults[o.value].includes($('service').value)); };
+$('form').onsubmit = async e => {
+  e.preventDefault(); $('go').disabled = true; $('results').replaceChildren(); document.querySelectorAll('.suspect').forEach(x => x.classList.remove('suspect'));
+  const end = Date.now() + info.seconds * 1000;
+  const show = () => { const left = Math.ceil((end - Date.now()) / 1000); $('report').textContent = left > info.seconds / 2 ? 'Recording healthy traffic…' : left > 0 ? 'One service is broken. Recording traces…' : 'Looking for the cause…'; };
+  show(); const timer = setInterval(show, 250);
+  try {
+    const r = await fetch('/incidents', { method: 'POST', body: JSON.stringify({ service: $('service').value, kind: $('kind').value }) });
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json(), first = d.suspects[0], t = d.truth; clearInterval(timer);
+    $('s-' + first.service).classList.add('suspect');
+    $('report').textContent = `${d.sure ? 'The model suspects' : 'The model is not sure. Its best guess is'} ${first.service}. ` +
+      `${first.service === t.service ? 'Correct' : 'Wrong'}: the fault was “${names[t.kind].toLowerCase()}” in ${t.service}.` + (t.distraction ? ` To distract it, ${t.distraction} was also made a little slower.` : '');
+    d.suspects.slice(0, 3).forEach((s, i) => { const li = document.createElement('li'), b = document.createElement('strong'); b.textContent = `${i + 1}. ${s.service}, ${Math.round(s.score * 100)}%`; li.append(b);
+      const p = document.createElement('div'); p.className = 'soft'; p.textContent = s.evidence.length ? s.evidence.join('; ') : 'nothing unusual'; li.append(p); $('results').append(li); });
+  } catch (err) { clearInterval(timer); $('report').textContent = err.message || 'The server did not answer.'; }
+  $('go').disabled = false;
+};
+</script>
+</body></html>

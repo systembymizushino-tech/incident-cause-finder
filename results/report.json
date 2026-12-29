@@ -1,0 +1,340 @@
+{
+  "incidents": 800,
+  "with_distraction": 298,
+  "tests": {
+    "known": {
+      "rule: loudest service": {
+        "first": 0.59625,
+        "first_95": [
+          0.562,
+          0.63
+        ],
+        "top3": 0.6775,
+        "first_when_sure": 0.6089285714285714
+      },
+      "rule: own errors and time": {
+        "first": 0.7975,
+        "first_95": [
+          0.767,
+          0.825
+        ],
+        "top3": 0.85125,
+        "first_when_sure": 0.9464285714285714
+      },
+      "boosting": {
+        "first": 0.99125,
+        "first_95": [
+          0.985,
+          0.998
+        ],
+        "top3": 1.0,
+        "first_when_sure": 1.0
+      },
+      "network without the graph": {
+        "first": 0.98,
+        "first_95": [
+          0.97,
+          0.989
+        ],
+        "top3": 0.99125,
+        "first_when_sure": 0.9982142857142857
+      },
+      "graph network": {
+        "first": 0.99375,
+        "first_95": [
+          0.988,
+          0.999
+        ],
+        "top3": 1.0,
+        "first_when_sure": 1.0
+      },
+      "with_distraction": {
+        "rule: loudest service": 0.584,
+        "rule: own errors and time": 0.805,
+        "boosting": 0.99,
+        "network without the graph": 0.977,
+        "graph network": 0.997
+      }
+    },
+    "service": {
+      "rule: loudest service": {
+        "first": 0.59625,
+        "first_95": [
+          0.562,
+          0.63
+        ],
+        "top3": 0.6775,
+        "first_when_sure": 0.6089285714285714
+      },
+      "rule: own errors and time": {
+        "first": 0.7975,
+        "first_95": [
+          0.767,
+          0.825
+        ],
+        "top3": 0.85125,
+        "first_when_sure": 0.9464285714285714
+      },
+      "boosting": {
+        "first": 0.94875,
+        "first_95": [
+          0.934,
+          0.964
+        ],
+        "top3": 0.96,
+        "first_when_sure": 0.9928571428571429
+      },
+      "network without the graph": {
+        "first": 0.965,
+        "first_95": [
+          0.953,
+          0.978
+        ],
+        "top3": 0.97375,
+        "first_when_sure": 0.9946428571428572
+      },
+      "graph network": {
+        "first": 0.9575,
+        "first_95": [
+          0.944,
+          0.971
+        ],
+        "top3": 0.97375,
+        "first_when_sure": 0.9946428571428572
+      },
+      "with_distraction": {
+        "rule: loudest service": 0.584,
+        "rule: own errors and time": 0.805,
+        "boosting": 0.943,
+        "network without the graph": 0.96,
+        "graph network": 0.956
+      }
+    },
+    "kind": {
+      "rule: loudest service": {
+        "first": 0.59625,
+        "first_95": [
+          0.562,
+          0.63
+        ],
+        "top3": 0.6775,
+        "first_when_sure": 0.6089285714285714
+      },
+      "rule: own errors and time": {
+        "first": 0.7975,
+        "first_95": [
+          0.767,
+          0.825
+        ],
+        "top3": 0.85125,
+        "first_when_sure": 0.9464285714285714
+      },
+      "boosting": {
+        "first": 0.64125,
+        "first_95": [
+          0.608,
+          0.674
+        ],
+        "top3": 0.8775,
+        "first_when_sure": 0.7732142857142857
+      },
+      "network without the graph": {
+        "first": 0.87,
+        "first_95": [
+          0.845,
+          0.894
+        ],
+        "top3": 0.96875,
+        "first_when_sure": 0.9678571428571429
+      },
+      "graph network": {
+        "first": 0.8025,
+        "first_95": [
+          0.775,
+          0.829
+        ],
+        "top3": 0.94875,
+        "first_when_sure": 0.975
+      },
+      "with_distraction": {
+        "rule: loudest service": 0.584,
+        "rule: own errors and time": 0.805,
+        "boosting": 0.628,
+        "network without the graph": 0.879,
+        "graph network": 0.826
+      }
+    }
+  },
+  "by_kind": {
+    "known": {
+      "rule: loudest service": {
+        "cpu": 0.93,
+        "crash": 0.0,
+        "errors": 0.98,
+        "network": 0.0,
+        "pause": 0.08,
+        "pool": 1.0,
+        "slow": 0.98,
+        "timeout": 0.8
+      },
+      "rule: own errors and time": {
+        "cpu": 0.61,
+        "crash": 1.0,
+        "errors": 1.0,
+        "network": 0.89,
+        "pause": 0.88,
+        "pool": 1.0,
+        "slow": 1.0,
+        "timeout": 0.0
+      },
+      "boosting": {
+        "cpu": 1.0,
+        "crash": 1.0,
+        "errors": 0.99,
+        "network": 0.99,
+        "pause": 0.96,
+        "pool": 1.0,
+        "slow": 1.0,
+        "timeout": 0.99
+      },
+      "network without the graph": {
+        "cpu": 1.0,
+        "crash": 1.0,
+        "errors": 1.0,
+        "network": 0.92,
+        "pause": 0.93,
+        "pool": 0.99,
+        "slow": 1.0,
+        "timeout": 1.0
+      },
+      "graph network": {
+        "cpu": 1.0,
+        "crash": 1.0,
+        "errors": 1.0,
+        "network": 0.99,
+        "pause": 0.97,
+        "pool": 1.0,
+        "slow": 1.0,
+        "timeout": 0.99
+      }
+    },
+    "service": {
+      "rule: loudest service": {
+        "cpu": 0.93,
+        "crash": 0.0,
+        "errors": 0.98,
+        "network": 0.0,
+        "pause": 0.08,
+        "pool": 1.0,
+        "slow": 0.98,
+        "timeout": 0.8
+      },
+      "rule: own errors and time": {
+        "cpu": 0.61,
+        "crash": 1.0,
+        "errors": 1.0,
+        "network": 0.89,
+        "pause": 0.88,
+        "pool": 1.0,
+        "slow": 1.0,
+        "timeout": 0.0
+      },
+      "boosting": {
+        "cpu": 0.98,
+        "crash": 0.89,
+        "errors": 0.99,
+        "network": 0.87,
+        "pause": 0.88,
+        "pool": 0.99,
+        "slow": 1.0,
+        "timeout": 0.99
+      },
+      "network without the graph": {
+        "cpu": 0.97,
+        "crash": 1.0,
+        "errors": 1.0,
+        "network": 0.88,
+        "pause": 0.87,
+        "pool": 1.0,
+        "slow": 1.0,
+        "timeout": 1.0
+      },
+      "graph network": {
+        "cpu": 0.93,
+        "crash": 1.0,
+        "errors": 1.0,
+        "network": 0.88,
+        "pause": 0.86,
+        "pool": 1.0,
+        "slow": 1.0,
+        "timeout": 0.99
+      }
+    },
+    "kind": {
+      "rule: loudest service": {
+        "cpu": 0.93,
+        "crash": 0.0,
+        "errors": 0.98,
+        "network": 0.0,
+        "pause": 0.08,
+        "pool": 1.0,
+        "slow": 0.98,
+        "timeout": 0.8
+      },
+      "rule: own errors and time": {
+        "cpu": 0.61,
+        "crash": 1.0,
+        "errors": 1.0,
+        "network": 0.89,
+        "pause": 0.88,
+        "pool": 1.0,
+        "slow": 1.0,
+        "timeout": 0.0
+      },
+      "boosting": {
+        "cpu": 0.98,
+        "crash": 0.1,
+        "errors": 0.15,
+        "network": 0.99,
+        "pause": 0.92,
+        "pool": 0.99,
+        "slow": 1.0,
+        "timeout": 0.0
+      },
+      "network without the graph": {
+        "cpu": 0.71,
+        "crash": 0.8,
+        "errors": 1.0,
+        "network": 0.9,
+        "pause": 0.92,
+        "pool": 0.99,
+        "slow": 1.0,
+        "timeout": 0.64
+      },
+      "graph network": {
+        "cpu": 0.95,
+        "crash": 0.6,
+        "errors": 0.92,
+        "network": 0.97,
+        "pause": 0.96,
+        "pool": 1.0,
+        "slow": 1.0,
+        "timeout": 0.02
+      }
+    }
+  },
+  "gain_of_graph_over_rule": {
+    "known": [
+      0.169,
+      0.225
+    ],
+    "service": [
+      0.134,
+      0.188
+    ],
+    "kind": [
+      -0.02,
+      0.03
+    ]
+  }
+}

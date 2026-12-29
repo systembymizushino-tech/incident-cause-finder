@@ -1,0 +1,6 @@
+numpy
+scikit-learn
+torch
+aiohttp
+opentelemetry-sdk
+pytest

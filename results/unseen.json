@@ -1,0 +1,49 @@
+{
+  "network without the graph": {
+    "first_per_seed": [
+      0.87,
+      0.9025,
+      0.79375
+    ],
+    "first": 0.8554166666666667,
+    "gain_over_rule_95": [
+      0.037,
+      0.08
+    ],
+    "by_kind": {
+      "cpu": 0.72,
+      "crash": 0.813,
+      "errors": 0.963,
+      "network": 0.897,
+      "pause": 0.913,
+      "pool": 0.99,
+      "slow": 1.0,
+      "timeout": 0.547
+    }
+  },
+  "graph network": {
+    "first_per_seed": [
+      0.8025,
+      0.85375,
+      0.72125
+    ],
+    "first": 0.7925,
+    "gain_over_rule_95": [
+      -0.035,
+      0.026
+    ],
+    "by_kind": {
+      "cpu": 0.97,
+      "crash": 0.347,
+      "errors": 0.7,
+      "network": 0.973,
+      "pause": 0.953,
+      "pool": 1.0,
+      "slow": 1.0,
+      "timeout": 0.397
+    }
+  },
+  "not_sure_below": 1.258590304851532,
+  "right_when_sure": 0.9315476190476191,
+  "right_when_not_sure": 0.6777777777777778
+}
